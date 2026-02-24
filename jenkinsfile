@@ -1,0 +1,21 @@
+pipeline {
+    agent any
+    stages {
+        stage('Clonar Repositorio') {
+            steps {
+                // Cambia esto por la URL de tu repo
+                git 'https://github.com/ivanayael/ejemplo-docker-pipeline.git'
+            }
+        }
+        stage('Construir Imagen') {
+            steps {
+                sh 'docker build -t mi-app-final .'
+            }
+        }
+        stage('Correr Contenedor') {
+            steps {
+                sh 'docker run --rm mi-app-final'
+            }
+        }
+    }
+}
