@@ -1,14 +1,10 @@
 pipeline {
     agent any
     stages {
-        stage('Clonar Repositorio') {
-            steps {
-                // Cambia esto por la URL de tu repo
-                git 'https://github.com/ivanayael/ejemplo-docker-pipeline.git'
-            }
-        }
+        // Quitamos el stage de "Clonar Repositorio" porque Jenkins lo hace solo
         stage('Construir Imagen') {
             steps {
+                // El punto (.) significa "usa el Dockerfile que está aquí mismo"
                 sh 'docker build -t mi-app-final .'
             }
         }
